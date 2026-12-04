@@ -202,7 +202,7 @@ GetBackpic:
 	ld b, a
 	ldh a, [rWBK]
 	push af
-	ld a, $6
+	ld a, BANK(wDecompressScratch)
 	ldh [rWBK], a
 	push de
 	; bc = index
@@ -254,7 +254,7 @@ GetTrainerPic:
 	rst AddNTimes
 	ldh a, [rWBK]
 	push af
-	ld a, $6
+	ld a, BANK(wDecompressScratch)
 	ldh [rWBK], a
 	push de
 	ld a, BANK(TrainerPicPointers)
@@ -291,7 +291,7 @@ GetPaintingPic:
 	rst AddNTimes
 	ldh a, [rWBK]
 	push af
-	ld a, $6
+	ld a, BANK(wDecompressScratch)
 	ldh [rWBK], a
 	push de
 	ld a, BANK(PaintingPicPointers)
