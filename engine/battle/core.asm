@@ -3498,6 +3498,9 @@ HandleEntryItems:
 	jr z, .air_balloon
 	cp HELD_ROOM_SERVICE
 	ret nz
+	ld a, [wTrickRoom]
+	and a
+	ret z
 	farjp RoomServiceItem
 
 .air_balloon
