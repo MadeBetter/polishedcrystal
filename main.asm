@@ -741,3 +741,8 @@ INCLUDE "audio/music/printer.asm"
 SECTION "LureMenu", ROMX
 
 INCLUDE "engine/menus/lure_menu.asm"
+
+
+SECTION "Alph Connection Views", ROMX
+
+INCLUDE "engine/overworld/alph_connections.asm"

@@ -50,6 +50,7 @@ class UnusedBlockTests(unittest.TestCase):
                 "new_bark_cherrygrove", "azalea_blackthorn", "redplusplus_ecruteak",
                 "redplusplus_route32",
                 "redplusplus_azalea",
+                "redplusplus_ruins",
             }:
                 continue
             with self.subTest(map=name):

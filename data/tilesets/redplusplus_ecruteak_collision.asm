@@ -24,9 +24,9 @@
 	tilecoll WALL, WALL, WALL, WALL ; 17: Violet Red++ a0
 	tilecoll BUOY, BUOY, BUOY, WATER ; 18
 	tilecoll BUOY, BUOY, WATER, WATER ; 19
-	tilecoll BUOY, BUOY, WATER, BUOY ; 1a
+	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE ; 1a: Ruins of Alph connection view
 	tilecoll FLOOR, FLOOR, HEADBUTT_TREE, HEADBUTT_TREE ; 1b; PC Headbutt trees
-	tilecoll BUOY, WATER, BUOY, WATER ; 1c
+	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE ; 1c: Ruins of Alph connection view
 	tilecoll WALL, WALL, DOOR, WALL ; 1d: Violet Red++ a1
 	tilecoll WATER, WATER, WATER, WATER ; 1e: Violet Red++ a2
 	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE ; 1f; PC Headbutt trees
@@ -40,7 +40,7 @@
 	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, WALL, WALL ; 27; PC Headbutt trees
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 28: Violet Red++ b3
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 29: Outskirts Red++ 0c; bushes
-	tilecoll WALL, FLOOR, WALL, WALL ; 2a: Outskirts Red++ 28
+	tilecoll FLOOR, WALL, WALL, WALL ; 2a: Ruins of Alph connection view
 	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, WALL, WALL ; 2b; PC Headbutt trees
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 2c: Outskirts Red++ 29
 	tilecoll LEDGE_DOWN, FLOOR, WALL, FLOOR ; 2d
@@ -67,14 +67,14 @@
 	tilecoll WATER, WATER, WATER, WATER ; 42
 	tilecoll WATER, WATER, WATER, WATER ; 43
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 44: Violet Red++ bb
-	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 45: Violet Red++ bf
-	tilecoll WATER, WATER, WALL, WALL ; 46: Violet Red++ c0
+	tilecoll TOP_WALL, WALL, FLOOR, WALL ; 45: Ruins of Alph connection view
+	tilecoll WALL, TOP_WALL, WALL, FLOOR ; 46: Ruins of Alph connection view
 	tilecoll TOP_WALL, WALL, FLOOR, WALL ; 47
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 48
 	tilecoll WALL, WALL, WALL, WALL ; 49: Violet Red++ c7
 	tilecoll WALL, FLOOR, WALL, WALL ; 4a
 	tilecoll FLOOR, WALL, WALL, WALL ; 4b
-	tilecoll WALL, WALL, FLOOR, FLOOR ; 4c: Outskirts Red++ 5d
+	tilecoll TOP_WALL, TOP_WALL, FLOOR, FLOOR ; 4c: Ruins of Alph connection view
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 4d
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 4e
 	tilecoll BOTTOM_WALL, FLOOR, CAVE, WALL ; 4f
@@ -208,9 +208,9 @@
 	tilecoll WALL, WALL, WALL, WALL ; cf
 	tilecoll WALL, WALL, WALL, DOOR ; d0
 	tilecoll WALL, WALL, WALL, WALL ; d1
-	tilecoll WALL, DOOR, FLOOR, FLOOR ; d2
-	tilecoll WALL, WALL, FLOOR, FLOOR ; d3
-	tilecoll WALL, WALL, WALL, WALL ; d4
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; d2: Ruins of Alph connection view
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d3: Ruins of Alph connection view
+	tilecoll WALL, FLOOR, WALL, HEADBUTT_TREE ; d4: Ruins of Alph connection view
 	tilecoll WALL, WALL, WALL, WALL ; d5
 	tilecoll WALL, WALL, WALL, WALL ; d6
 	tilecoll WALL, WALL, WALL, WALL ; d7
@@ -248,7 +248,7 @@
 	tilecoll FLOOR, FLOOR, TALL_GRASS, TALL_GRASS ; f7
 	tilecoll STAIRS_RIGHT_DOWN, WALL, STAIRS_RIGHT_DOWN, WALL ; f8
 	tilecoll WALL, WALL, WALL, WALL ; f9
-	tilecoll FLOOR, WALL, STAIRS_LEFT_UP, WALL ; fa
+	tilecoll WALL, WALL, WALL, WALL ; fa: Ruins of Alph connection view
 	tilecoll STAIRS_LEFT_UP, FLOOR, WALL, WALL ; fb
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; fc
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; fd

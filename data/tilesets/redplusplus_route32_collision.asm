@@ -209,11 +209,11 @@
 	tilecoll WALL, WALL, FLOOR, WALL ; d0: Route 32 Coast reference (Red++ 0a)
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d1: Route 32 Coast reference (Red++ c8)
 	tilecoll WALL, DOOR, FLOOR, FLOOR ; d2
-	tilecoll WALL, WALL, FLOOR, FLOOR ; d3
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d3: Ruins of Alph connection view
 	tilecoll WALL, WALL, WALL, WALL ; d4
 	tilecoll WALL, WALL, WALL, WALL ; d5
 	tilecoll WALL, WALL, WALL, WALL ; d6
-	tilecoll WALL, WALL, WALL, WALL ; d7
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d7: Ruins of Alph connection view
 	tilecoll WALL, WALL, WALL, WALL ; d8
 	tilecoll WALL, WALL, DOOR, WALL ; d9
 	tilecoll WALL, WALL, WALL, WALL ; da
@@ -229,11 +229,11 @@
 	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE, HEADBUTT_TREE ; e4: Route 33 tree band (same graphics as 1f)
 	tilecoll WALL, WALL, HEADBUTT_TREE, HEADBUTT_TREE ; e5: Route 33 tree cap/body (same graphics as 25)
 	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; e6: aligned Route 33 puddle (right half of e2 + left half of e3)
-	tilecoll WALL, WALL, WALL, WALL ; e7
+	tilecoll FLOOR, WALL, FLOOR, WALL ; e7: Ruins of Alph connection view
 	tilecoll WALL, DOOR, FLOOR, FLOOR ; e8
 	tilecoll WALL, WALL, FLOOR, FLOOR ; e9
-	tilecoll WALL, WALL, WALL, DOOR ; ea
-	tilecoll WALL, WALL, WALL, WALL ; eb
+	tilecoll WALL, TOP_WALL, WALL, FLOOR ; ea: Ruins of Alph connection view
+	tilecoll WALL, FLOOR, WALL, WALL ; eb: Ruins of Alph connection view
 	tilecoll WALL, WALL, WALL, WALL ; ec
 	tilecoll WALL, WALL, WALL, WALL ; ed
 	tilecoll WALL, WALL, WALL, WALL ; ee: gate facade with shrubs, right (same collision as 8a)

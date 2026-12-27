@@ -247,7 +247,17 @@ MACRO connection
 ;\2: map name
 ;\3: map id
 ;\4: offset of the target map relative to the current map
-;    (x offset for east/west, y offset for north/south)
+;    (x offset for north/south, y offset for east/west)
+;\5: overlapping blocks (optional: rows for north/south, columns for east/west)
+	DEF _overlap = 0
+	if _NARG >= 5
+		if "\1" === "north" || "\1" === "south"
+			assert 0 <= (\5) && (\5) <= \3_HEIGHT - 3
+		else
+			assert 0 <= (\5) && (\5) <= \3_WIDTH - 3
+		endc
+		DEF _overlap = \5
+	endc
 
 ; Calculate tile offsets for source (current) and target maps
 	DEF _src = 0
@@ -262,10 +272,10 @@ MACRO connection
 			fail "Invalid order for 'connection' (must be north, south, west, east)"
 		endc
 		DEF MAP_CONNECTIONS_{CURRENT_MAP_ID} |= NORTH
-		DEF _blk = \3_WIDTH * (\3_HEIGHT - 3) + _src
+		DEF _blk = \3_WIDTH * (\3_HEIGHT - 3 - _overlap) + _src
 		DEF _map = _tgt
-		DEF _win = (\3_WIDTH + 6) * \3_HEIGHT + 1
-		DEF _y = \3_HEIGHT * 2 - 1
+		DEF _win = (\3_WIDTH + 6) * (\3_HEIGHT - _overlap) + 1
+		DEF _y = \3_HEIGHT * 2 - 1 - _overlap * 2
 		DEF _x = (\4) * -2
 		DEF _len = CURRENT_MAP_WIDTH + 3 - (\4)
 		if _len > \3_WIDTH
@@ -277,10 +287,10 @@ MACRO connection
 			fail "Invalid order for 'connection' (must be north, south, west, east)"
 		endc
 		DEF MAP_CONNECTIONS_{CURRENT_MAP_ID} |= SOUTH
-		DEF _blk = _src
+		DEF _blk = \3_WIDTH * _overlap + _src
 		DEF _map = (CURRENT_MAP_WIDTH + 6) * (CURRENT_MAP_HEIGHT + 3) + _tgt
-		DEF _win = \3_WIDTH + 7
-		DEF _y = 0
+		DEF _win = (\3_WIDTH + 6) * (1 + _overlap) + 1
+		DEF _y = _overlap * 2
 		DEF _x = (\4) * -2
 		DEF _len = CURRENT_MAP_WIDTH + 3 - (\4)
 		if _len > \3_WIDTH
@@ -292,11 +302,11 @@ MACRO connection
 			fail "Invalid order for 'connection' (must be north, south, west, east)"
 		endc
 		DEF MAP_CONNECTIONS_{CURRENT_MAP_ID} |= WEST
-		DEF _blk = (\3_WIDTH * _src) + \3_WIDTH - 3
+		DEF _blk = (\3_WIDTH * _src) + \3_WIDTH - 3 - _overlap
 		DEF _map = (CURRENT_MAP_WIDTH + 6) * _tgt
-		DEF _win = (\3_WIDTH + 6) * 2 - 6
+		DEF _win = (\3_WIDTH + 6) * 2 - 6 - _overlap
 		DEF _y = (\4) * -2
-		DEF _x = \3_WIDTH * 2 - 1
+		DEF _x = \3_WIDTH * 2 - 1 - _overlap * 2
 		DEF _len = CURRENT_MAP_HEIGHT + 3 - (\4)
 		if _len > \3_HEIGHT
 			DEF _len = \3_HEIGHT
@@ -307,11 +317,11 @@ MACRO connection
 			fail "Invalid order for 'connection' (must be north, south, west, east)"
 		endc
 		DEF MAP_CONNECTIONS_{CURRENT_MAP_ID} |= EAST
-		DEF _blk = (\3_WIDTH * _src)
+		DEF _blk = (\3_WIDTH * _src) + _overlap
 		DEF _map = (CURRENT_MAP_WIDTH + 6) * _tgt + CURRENT_MAP_WIDTH + 3
-		DEF _win = \3_WIDTH + 7
+		DEF _win = \3_WIDTH + 7 + _overlap
 		DEF _y = (\4) * -2
-		DEF _x = 0
+		DEF _x = _overlap * 2
 		DEF _len = CURRENT_MAP_HEIGHT + 3 - (\4)
 		if _len > \3_HEIGHT
 			DEF _len = \3_HEIGHT

@@ -90,7 +90,8 @@ ENDM
 	map_attributes Route32, ROUTE_32, $f
 	connection north, VioletCity, VIOLET_CITY, 2
 	connection south, Route33, ROUTE_33, 2
-	connection west, MagnetTunnelEast, MAGNET_TUNNEL_EAST, 10
+	; Ruins overlap the first twelve rows; the dual connection retains Magnet Tunnel farther south.
+	connection west, RuinsOfAlphOutside, RUINS_OF_ALPH_OUTSIDE, -10, 6
 	; The last seven block rows meet Route 32 Coast's first seven rows.
 	connection east, Route32Coast, ROUTE_32_COAST, 39
 
@@ -127,7 +128,8 @@ ENDM
 
 	map_attributes Route36, ROUTE_36, $f
 	connection north, Route37, ROUTE_37, 4
-	connection south, Route35, ROUTE_35, -8
+	; The dual connection retains Route 35 at the western end of this boundary.
+	connection south, RuinsOfAlphOutside, RUINS_OF_ALPH_OUTSIDE, 15, 1
 	connection east, VioletCity, VIOLET_CITY, -1
 
 	map_attributes Route37, ROUTE_37, $5
@@ -380,17 +382,11 @@ ENDM
 	connection north, Route42, ROUTE_42, -5
 	connection south, VioletCity, VIOLET_CITY, 0
 
-	map_attributes RuinsOfAlphOutside, RUINS_OF_ALPH_OUTSIDE, $5
-	; The fake connection is because the north gatehouse door needs to exist in RuinsOfAlphOutside,
-	; not in the connected Route36 map.
-	; Note that Route36 and Route32 have no transitive connections to RuinsOfAlphOutside!
-	DEF GROUP_FAKE_ROUTE_36  EQU GROUP_ROUTE_36
-	DEF MAP_FAKE_ROUTE_36    EQU MAP_ROUTE_36
-	DEF FAKE_ROUTE_36_WIDTH  EQU ROUTE_36_WIDTH
-	DEF FAKE_ROUTE_36_HEIGHT EQU ROUTE_36_HEIGHT - 1
-	connection north, FakeRoute36, FAKE_ROUTE_36, -12
-	PURGE GROUP_FAKE_ROUTE_36, MAP_FAKE_ROUTE_36, FAKE_ROUTE_36_WIDTH, FAKE_ROUTE_36_HEIGHT
-	connection east, Route32, ROUTE_32, 10
+	map_attributes RuinsOfAlphOutside, RUINS_OF_ALPH_OUTSIDE, $1a
+	; The top row overlaps Route 36's bottom row.
+	connection north, Route36, ROUTE_36, -15, 1
+	; Six block columns overlap in the reference; use Route 32's actual interior strip.
+	connection east, Route32, ROUTE_32, 10, 6
 
 	map_attributes GoldenrodHarbor, GOLDENROD_HARBOR, $35
 	connection north, Route35CoastSouth, ROUTE_35_COAST_SOUTH, 0

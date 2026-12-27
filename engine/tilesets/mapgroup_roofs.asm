@@ -11,6 +11,8 @@ LoadMapGroupRoof::
 	jr z, .redplusplus
 	cp TILESET_REDPLUSPLUS_AZALEA
 	jr z, .redplusplus
+	cp TILESET_REDPLUSPLUS_RUINS
+	jr z, .redplusplus
 	cp TILESET_AZALEA_BLACKTHORN
 	jr nz, .map_group
 .redplusplus

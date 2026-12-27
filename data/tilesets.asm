@@ -79,6 +79,10 @@ Tilesets::
 	dbas TilesetRedPlusPlusAzaleaMeta, TilesetRedPlusPlusAzaleaColl, TilesetRedPlusPlusAzaleaAttr
 	dba TilesetNewBarkCherrygroveGFX0, TilesetRedPlusPlusAzaleaGFX1, TilesetRedPlusPlusAzaleaGFX2
 	fardw TilesetRedPlusPlusRoute32Anim
+	; Ruins reuse the shared terrain, with isolated block meanings for their layout and callbacks.
+	dbas TilesetRedPlusPlusRuinsMeta, TilesetRedPlusPlusRuinsColl, TilesetRedPlusPlusRuinsAttr
+	dba TilesetNewBarkCherrygroveGFX0, TilesetNewBarkCherrygroveGFX1, TilesetRedPlusPlusRuinsGFX2
+	fardw TilesetNewBarkCherrygroveAnim
 	assert_table_length NUM_TILESETS
 
 
@@ -242,6 +246,18 @@ SECTION "Tileset Data - redplusplus azalea", ROMX
 TilesetRedPlusPlusAzaleaMeta:: INCBIN "data/tilesets/redplusplus_azalea_metatiles.bin.lzp"
 TilesetRedPlusPlusAzaleaAttr:: INCBIN "data/tilesets/redplusplus_azalea_attributes.bin.lzp"
 TilesetRedPlusPlusAzaleaColl:: INCBIN "data/tilesets/redplusplus_azalea_collision.bin.lzp"
+
+
+SECTION "Tileset Graphics - redplusplus ruins vram2", ROMX
+
+TilesetRedPlusPlusRuinsGFX2:: INCBIN "gfx/tilesets/redplusplus_ruins.redplusplus_johto_common.2bpp.vram1.lzp"
+
+
+SECTION "Tileset Data - redplusplus ruins", ROMX
+
+TilesetRedPlusPlusRuinsMeta:: INCBIN "data/tilesets/redplusplus_ruins_metatiles.bin.lzp"
+TilesetRedPlusPlusRuinsAttr:: INCBIN "data/tilesets/redplusplus_ruins_attributes.bin.lzp"
+TilesetRedPlusPlusRuinsColl:: INCBIN "data/tilesets/redplusplus_ruins_collision.bin.lzp"
 
 
 SECTION "Tileset Graphics - azalea blackthorn vram0", ROMX

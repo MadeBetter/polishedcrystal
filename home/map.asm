@@ -605,6 +605,7 @@ FillMapConnections::
 	ld a, [wNorthConnectedMapWidth]
 	ldh [hConnectedMapWidth], a
 	call FillNorthOrSouthConnectionStrip
+	farcall RemapAlphNorthConnection
 
 .South
 	ld a, [wSouthConnectedMapGroup]
@@ -629,6 +630,7 @@ FillMapConnections::
 	ld a, [wSouthConnectedMapWidth]
 	ldh [hConnectedMapWidth], a
 	call FillNorthOrSouthConnectionStrip
+	farcall RemapAlphSouthConnection
 
 .West
 	ld a, [wWestConnectedMapGroup]
