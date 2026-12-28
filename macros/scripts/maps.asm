@@ -93,6 +93,9 @@ ENDM
 
 MACRO def_object_events
 	REDEF _NUM_OBJECT_EVENTS EQUS "_NUM_OBJECT_EVENTS_\@"
+	; The player occupies slot 0 in wMapObjects.
+	assert {_NUM_OBJECT_EVENTS} <= NUM_OBJECTS - 1, \
+		strfmt("Too many object events in this map (max %d)", NUM_OBJECTS - 1)
 	if !_NARG
 		db {_NUM_OBJECT_EVENTS}
 	endc
