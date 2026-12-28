@@ -178,3 +178,4 @@ SpecialsPointers::
 	add_special MultiplyMoneyByQuantity
 	add_special TakeItemFromMemWithQuantity
 	add_special Special_CableCar
+	add_special UpdateEusineVisibility
