@@ -33,6 +33,8 @@ Route30_MapScriptHeader:
 	fruittree_event 10, 41, FRUITTREE_ROUTE_30_1, ORAN_BERRY, PAL_NPC_BLUE
 	fruittree_event 13,  5, FRUITTREE_ROUTE_30_2, PECHA_BERRY, PAL_NPC_PINK
 	itemball_event  8, 37, ANTIDOTE, 1, EVENT_ROUTE_30_ANTIDOTE
+	object_event  1, -5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	itemball_event -1, -3, POKE_BALL, 1, EVENT_ROUTE_31_POKE_BALL
 
 	object_const_def
 	const ROUTE30_YOUNGSTER1

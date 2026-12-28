@@ -24,6 +24,7 @@ Route46_MapScriptHeader:
 	fruittree_event 11,  5, FRUITTREE_ROUTE_46_1, CHERI_BERRY, PAL_NPC_RED
 	fruittree_event 12,  6, FRUITTREE_ROUTE_46_2, CHESTO_BERRY, PAL_NPC_PURPLE
 	itemball_event  5, 15, X_SPEED, 1, EVENT_ROUTE_46_X_SPEED
+	object_event 28, -4, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 
 Route46HikerScript:
 	faceplayer

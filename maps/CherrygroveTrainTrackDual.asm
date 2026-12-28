@@ -12,4 +12,7 @@ CherrygroveTrainTrackDual_MapScriptHeader:
 
 	def_object_events
 	cuttree_event -6,  5, EVENT_CHERRYGROVE_BAY_CUT_TREE_2
-	cuttree_event 11,  5, EVENT_ROUTE_30_CUT_TREE_2
+	; Route 30 starts eight tiles east and 26 tiles north of the tracks.
+	object_event 13,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_BATTLE
+	object_event 10,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_YOUNGSTER_JOEY
+	cuttree_event  9,  6, EVENT_ROUTE_30_CUT_TREE_2
