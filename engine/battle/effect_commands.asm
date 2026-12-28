@@ -3763,6 +3763,8 @@ EndMoveDamageChecks:
 	ret nz
 	call GetFutureSightUser
 	ret nc
+	call CheckSubHit
+	ret nz
 	ld a, c
 	jmp SetDeferredSwitch
 
