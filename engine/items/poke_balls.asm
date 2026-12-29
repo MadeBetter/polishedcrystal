@@ -402,24 +402,26 @@ FastBallMultiplier:
 	jmp MultiplyAndDivide
 
 LevelBallMultiplier:
-; multiply catch rate by 8 if player mon level / 4 > enemy mon level
-; multiply catch rate by 4 if player mon level / 2 > enemy mon level
-; multiply catch rate by 2 if player mon level > enemy mon level
+; Halve the player's level to avoid overflowing the enemy's level.
+	ld hl, wEnemyMonLevel
 	ld a, [wBattleMonLevel]
-	ld c, a
-	ld a, [wEnemyMonLevel]
-	call DoLevelBallMultiplier
-	call DoLevelBallMultiplier
-DoLevelBallMultiplier:
-	cp c
-	ret nc ; if player is lower level, we're done here
-
-	push af
+	cp [hl]
+	ret c
+	ret z
+	srl a
+	cp [hl]
+	jr nc, .at_least_double
 	ln a, 2, 1 ; x2
-	call MultiplyAndDivide
-	pop af
-	srl c
-	ret
+	jmp MultiplyAndDivide
+
+.at_least_double
+	srl a
+	cp [hl]
+	ln a, 4, 1 ; x4
+	jr c, .apply
+	ln a, 8, 1 ; x8
+.apply
+	jmp MultiplyAndDivide
 
 RepeatBallMultiplier:
 ; multiply catch rate by 3.5 if enemy mon is already in Pokédex
