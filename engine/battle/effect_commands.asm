@@ -1983,7 +1983,7 @@ BattleCommand_checkhit:
 	call .PoisonTypeUsingToxic
 	ret z
 
-	call .NoGuardCheck
+	call NoGuardCheck
 	ret z
 
 	call .FlyDigMoves
@@ -2317,15 +2317,6 @@ BattleCommand_checkhit:
 	cp BLIZZARD
 	ret
 
-.NoGuardCheck:
-; Returns z if either the user or opponent has the No Guard ability
-	call GetTrueUserIgnorableAbility
-	cp NO_GUARD
-	ret z
-	call GetOpponentIgnorableAbility
-	cp NO_GUARD
-	ret
-
 .AntiMinimize:
 ; Returns z if Stomp or Body Slam is used against a minimized target
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
@@ -2390,6 +2381,15 @@ BattleCommand_checkpriority:
 	jmp nz, BattleCommand_failuretext
 	ld [hl], b
 	jmp BattleCommand_failuretext
+
+NoGuardCheck:
+; Returns z if either the user or opponent has the No Guard ability
+	call GetTrueUserIgnorableAbility
+	cp NO_GUARD
+	ret z
+	call GetOpponentIgnorableAbility
+	cp NO_GUARD
+	ret
 
 BattleCommand_effectchance:
 ; Doesn't work against Substitute or Shield Dust or fainted foes.
@@ -6494,6 +6494,9 @@ BattleCommand_doubleminimizedamage:
 	ret
 
 CheckHiddenOpponent:
+; No Guard bypasses this.
+	call NoGuardCheck
+	ret z
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
