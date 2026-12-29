@@ -3435,6 +3435,14 @@ BattleCommand_posthiteffects:
 	call GetOpponentIgnorableAbility
 	cp SHIELD_DUST
 	ret z
+	push bc ; preserve the flinch chance in c
+	call GetOpponentItemAfterUnnerve
+	ld a, b
+	pop bc
+	cp HELD_COVERT_CLOAK
+	ret z
+	call CheckSubHit
+	ret nz
 
 	; Ensure that the move doesn't already have a flinch rate.
 	ld b, flinchtarget_command
