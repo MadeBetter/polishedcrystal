@@ -438,6 +438,8 @@ RepeatBallMultiplier:
 TimerBallMultiplier:
 ; multiply catch rate by 1 + (turns passed * 3) / 10, capped at 4
 	ld a, [wTotalBattleTurns]
+	cp 11
+	jr nc, .cap
 	dec a
 	ld b, a
 	add a
@@ -445,6 +447,7 @@ TimerBallMultiplier:
 	add 10
 	cp 40
 	jr c, .nocap
+.cap
 	ld a, 40
 .nocap
 	ldh [hMultiplier], a
