@@ -1055,8 +1055,8 @@ HandleStatusOrbs:
 .do_status
 	pop bc
 	ret nz
-	; fallthrough
-	farjp StatusTarget
+	ld c, 1
+	farjp _StatusTarget
 
 HandleRoost:
 	call SetFastestTurn
