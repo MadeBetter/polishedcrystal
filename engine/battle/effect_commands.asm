@@ -3875,6 +3875,8 @@ EndMoveDamageChecks:
 	jr z, .got_stat
 	ld b, SP_DEFENSE
 .got_stat
+	call CheckSubHit
+	ret nz
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp c
