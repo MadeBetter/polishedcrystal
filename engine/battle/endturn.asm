@@ -599,7 +599,7 @@ DoPoisonBurnDamage:
 	call PreventEndturnDamage
 	pop de
 	pop hl
-	ret z
+	jr z, IncrementToxic
 
 	call DoPoisonBurnDamageAnim
 	ld a, BATTLE_VARS_STATUS
