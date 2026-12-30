@@ -693,15 +693,11 @@ CheckNeutralizingGas::
 	ret
 
 CheckMoveSpeed::
-; Does speed checks, but includes Quick Claw and Lagging Tail, which are only
-; taken into account for moves.
-	; Quick Claw has a chance to override speed
+; Input: hBattleTurn is the first side by priority and Speed.
+; Output: a = 0 for player first, 1 for enemy first, within a priority bracket.
 	ldh a, [hBattleTurn]
 	ld e, a
 	ld d, 0
-	push de
-	call SetFastestTurn
-	pop de
 	call .do_it
 	call SwitchTurn
 	call .do_it
@@ -709,13 +705,20 @@ CheckMoveSpeed::
 	ldh [hBattleTurn], a
 	ld a, d ; +1/+2: player, -1/-2: enemy, 0: both/neither
 	and a
-	jr z, CheckSpeed
-	dec a
+	ld a, e ; Keep the original Speed order if the effects cancel out.
 	ret z
-	dec a
+	ld a, d
+	rlca ; Move the sign bit into bit 0.
+	and 1
 	ret
 
 .do_it
+	; Don't check Quick Claw/etc if user isn't using a move.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	and a ; cp NO_MOVE
+	ret z
+
 	; Increases d if player is given priority, decreases if enemy is given it.
 	; d can be +2 or -2 if one is holding Quick Claw and the other Lagging Tail.
 	push de
@@ -739,7 +742,7 @@ CheckMoveSpeed::
 	jr nc, .quick_draw_done
 
 	farcall BeginAndShowUserAbility
-	ld hl, BattleText_UserItemLetItMoveFirst
+	ld hl, BattleText_UserItemLetItMoveFaster
 	call StdBattleTextbox
 	farcall EndAbility
 	jr .go_first
@@ -777,7 +780,7 @@ CheckMoveSpeed::
 	farcall ItemRecoveryAnim
 	farcall GetUserItemAfterUnnerve
 	call GetCurItemName
-	ld hl, BattleText_UserItemLetItMoveFirst
+	ld hl, BattleText_UserItemLetItMoveFaster
 	call StdBattleTextbox
 .go_first
 	ldh a, [hBattleTurn]

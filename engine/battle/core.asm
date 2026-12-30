@@ -326,18 +326,23 @@ CheckOpponentForfeit:
 	ret
 
 DetermineMoveOrder:
-	; Switching and using an item are NO_MOVE, which has a priority of +10
+	; Order activation messages by priority, then Speed. Resolve ties once.
 	call CompareMovePriority
+	push af
+	call c, SetPlayerTurn
+	call z, SetFastestTurn
+
+	; Check both sides for Custap Berry even when move priorities differ.
+	call CheckMoveSpeed
+	ld b, a
+	pop af
 	jr z, .equal_priority
-	jr c, .player_first
-.enemy_first
-	and a
 	ret
 
 .equal_priority
-	call CheckMoveSpeed
-	jr nz, .enemy_first
-.player_first
+	ld a, b
+	and a
+	ret nz
 	scf
 	ret
 
@@ -626,6 +631,8 @@ EnemyCanFlee:
 CompareMovePriority:
 ; Compare the priority of the player and enemy's moves.
 ; Return carry if the player goes first, or z if they match.
+; Switching and using an item are NO_MOVE, which has a priority of +10.
+; DetermineMoveOrder relies on this leaving the turn on the enemy.
 	call SetPlayerTurn
 	call GetMovePriority
 	ld b, a
