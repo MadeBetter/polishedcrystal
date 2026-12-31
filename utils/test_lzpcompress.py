@@ -3,7 +3,9 @@
 
 from pathlib import Path
 import random
+import signal
 import subprocess
+import tempfile
 import unittest
 
 
@@ -27,6 +29,36 @@ class LZPCompressorTests(unittest.TestCase):
         self.assertEqual(self.run_tool("--binary", data=b""), b"\xff")
         packed = self.run_tool("--binary", data=b"hello")
         self.assertEqual(self.run_tool("--uncompress", data=packed), b"hello")
+
+    def test_empty_decompression_truncates_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "empty.bin"
+            output.write_bytes(b"old contents")
+            self.run_tool("-u", "-", output, data=b"\xff")
+            self.assertEqual(output.read_bytes(), b"")
+
+    @unittest.skipUnless(hasattr(signal, "SIGXFSZ"), "requires a file size limit")
+    def test_output_errors_name_the_destination(self):
+        import resource
+
+        def limit_output():
+            signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+            resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+
+        # Short writes fail at fclose or fflush. A large stream fails during fwrite.
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryFile() as stdout:
+            output = Path(directory) / "out.lzp"
+            for mode, data in (("-b", b"abc"), ("-t", b"abc"),
+                               ("-u", b"\x02abc\xff"), ("-d", b"\xff\x00"),
+                               ("-u", b"\x3f\x45" * 4096 + b"\xff")):
+                for args, name in (([], "<stdout>"), (["-", "-"], "<stdout>"),
+                                   (["-", output], str(output))):
+                    with self.subTest(mode=mode, args=args, size=len(data)):
+                        result = subprocess.run([TOOL, mode, *args], input=data,
+                                                stdout=stdout, stderr=subprocess.PIPE,
+                                                preexec_fn=limit_output)
+                        self.assertEqual(result.returncode, 74, result.stderr)
+                        self.assertIn(name, result.stderr.decode())
 
     def test_long_options_with_equals(self):
         packed = self.run_tool("--align=0", data=b"hello")
