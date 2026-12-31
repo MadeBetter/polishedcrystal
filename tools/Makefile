@@ -23,14 +23,20 @@ WARNFLAGS := -Wall -Wextra -pedantic \
          -Wunused \
          -Wwrite-strings
 
+# Apple Clang warns about unknown warning flags but normally exits successfully.
+trampoline_warning = $(shell $(1) -Werror -Wtrampolines -x $(2) -fsyntax-only /dev/null \
+                             2>/dev/null && echo -Wtrampolines)
+
 COMMON_FLAGS := ${WARNFLAGS} -O3 -flto
 # debugging sanitizers:
 #COMMON_FLAGS += -ggdb3 -Og -D_GLIBCXX_ASSERTIONS \
 #                -fno-omit-frame-pointer -fno-optimize-sibling-calls \
-#                -fsanitize=address,undefined,float-divide-by-zero
+#                -fsanitize=address,undefined,float-divide-by-zero -Wno-inline
 
 CFLAGS := ${COMMON_FLAGS} -std=c17 -Wnested-externs -Wold-style-definition -Wstrict-prototypes
-CXXFLAGS := ${COMMON_FLAGS} -std=c++17
+CFLAGS += $(call trampoline_warning,$(CC),c)
+CXXFLAGS := ${COMMON_FLAGS} -std=c++17 -Wold-style-cast
+CXXFLAGS += $(call trampoline_warning,$(CXX),c++)
 
 tools := \
 	bankends \
