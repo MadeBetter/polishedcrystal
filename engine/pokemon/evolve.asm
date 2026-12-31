@@ -75,7 +75,7 @@ GetEvolution:
 ; Note that form is the one written in the evolution metadata, not the true
 ; target form in case it's inherited from our current species+form.
 ; Returns zero if there are no evolutions.
-; Otherwise, return target species+form in bc, and metadata in de.
+; Otherwise, return the evolution method in a, target species+form in bc, and metadata in de.
 ; The first evolution parameter is in e, the second (if applicable) in d.
 	call GetEvosAttacksPointer
 	; fallthrough
@@ -86,8 +86,10 @@ GetNextEvolution:
 	ret z
 	dec a
 
-	ld e, [hl]
-	inc hl
+	ld b, a ; Save the method until we load the target form.
+	ld a, [hli]
+	ld e, a
+	ld a, b
 	cp EVOLVE_PARTY
 	jr z, .extra_param
 	cp EVOLVE_STAT
@@ -95,14 +97,15 @@ GetNextEvolution:
 	cp EVOLVE_HOLDING
 	jr nz, .no_extra_param
 .extra_param
-	ld d, [hl]
-	inc hl
+	ld a, [hli]
+	ld d, a
 .no_extra_param
-	ld c, [hl]
-	inc hl
+	ld a, [hli]
+	ld c, a
+	ld a, b
 	ld b, [hl]
-	inc hl ; allows us to iterate evolutions by re-running GetNextEvolution
 	and a
+	inc hl ; Advance to the next evolution.
 	ret
 
 CompareEvolutionTime:

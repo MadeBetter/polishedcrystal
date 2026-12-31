@@ -336,10 +336,8 @@ DetermineMoveOrder:
 	call CheckMoveSpeed
 	ld b, a
 	pop af
-	jr z, .equal_priority
-	ret
+	ret nz
 
-.equal_priority
 	ld a, b
 	and a
 	ret nz
@@ -3388,7 +3386,7 @@ SpikesDamage_GotAbility:
 	farcall CheckAirborne
 	pop bc
 	pop de
-	jr nz, .end_hazards
+	jp nz, HandleEntryItems
 
 	ldh a, [hBattleTurn]
 	and a
@@ -3411,7 +3409,6 @@ SpikesDamage_GotAbility:
 	pop bc
 	pop hl
 	call .ToxicSpikes
-.end_hazards
 	jr HandleEntryItems
 
 .RemoveToxicSpikesIfPoisonType:
