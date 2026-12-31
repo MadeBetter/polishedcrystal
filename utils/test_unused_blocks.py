@@ -61,12 +61,17 @@ class UnusedBlockTests(unittest.TestCase):
         for tileset, names in self.tileset_maps.items():
             blocks = (ROOT / f"data/tilesets/{tileset}_metatiles.bin").read_bytes()
             self.assertEqual(len(blocks) % 16, 0)
-            used = set()
+            counts = {}
             for name in names.split():
-                used.update((ROOT / f"maps/{name}.ablk").read_bytes())
-            unused = sorted(set(range(1, len(blocks) // 16)) - used)
+                for block in (ROOT / f"maps/{name}.ablk").read_bytes():
+                    counts[block] = counts.get(block, 0) + 1
+            unused = sorted(set(range(1, len(blocks) // 16)) - counts.keys())
             values = " ".join(f"{block:02x}" for block in unused)
             expected.append(f"# {tileset}: {values}")
+            # Stable sorting keeps the first block seen ahead when counts tie.
+            top = sorted(counts, key=counts.get, reverse=True)[:5]
+            common = ", ".join(f"{block:02x} ({counts[block]})" for block in top)
+            expected.append(f"  [most common: {common}]")
         result = subprocess.run(
             [sys.executable, str(ROOT / "utils/unused_blocks.py")],
             cwd=ROOT, capture_output=True, text=True, check=True,

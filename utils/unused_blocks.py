@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import sys
+from collections import Counter
 
 tileset_maps = {
 'johto_traditional': 'CherrygroveBay EcruteakCity MagnetTunnelEast MahoganyTown Route26 Route27 Route35 Route37 Route42 Route44',
@@ -28,9 +29,12 @@ tileset_maps = {
 for (tileset, maps) in tileset_maps.items():
 	with open(f'data/tilesets/{tileset}_metatiles.bin', 'rb') as file:
 		num_blocks = len(file.read()) // 16
-	used_blocks = set()
+	used_blocks = Counter()
 	for map in maps.split():
 		with open(f'maps/{map}.ablk', 'rb') as file:
 			used_blocks.update(file.read())
-	unused_blocks = set(range(1, num_blocks)) - used_blocks
-	print(f'# {tileset}: {" ".join(f"{v:02x}" for v in sorted(unused_blocks))}')
+	unused_blocks = set(range(1, num_blocks)) - set(used_blocks)
+	unused_string = ' '.join(f'{v:02x}' for v in sorted(unused_blocks))
+	common_string = ', '.join(f'{v:02x} ({n})' for (v, n) in used_blocks.most_common(5))
+	print(f'# {tileset}: {unused_string}')
+	print(f'  [most common: {common_string}]')
