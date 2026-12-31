@@ -239,7 +239,7 @@ CheckHowToEvolve:
 	; It's stored in the "trade held item" data slot to avoid having two `evo_data` entries.
 	ld a, e
 	cp LINKING_CORD
-	jmp nz, .check_held_item
+	jr nz, .check_held_item
 
 	ld a, [wForceEvolution]
 	cp EVOLVE_TRADE
@@ -278,7 +278,7 @@ CheckHowToEvolve:
 	ld a, [wLinkMode]
 	and a
 	jmp nz, .next
-	jmp .proceed
+	jr .proceed
 
 .party
 	ld hl, wPartyMon1Species
@@ -303,17 +303,17 @@ CheckHowToEvolve:
 	pop bc
 	dec b
 	jr nz, .party_loop
-	jmp .next
+	jr .next
 
 .holding
 	ld a, d
 	call CompareEvolutionTime
-	jmp nc, .next
+	jr nc, .next
 
 .check_held_item
 	ld a, [wTempMonItem]
 	cp e
-	jmp nz, .next
+	jr nz, .next
 	xor a
 	ld [wTempMonItem], a
 	jr .proceed
