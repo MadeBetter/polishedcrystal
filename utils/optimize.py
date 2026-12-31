@@ -54,6 +54,11 @@ SUPPRESS = 'no-optimize '
 #
 # Don't run them all at once unless you want to wait a long time
 patterns = {
+'Use jmp instead of jp': [
+	# Keep the indirect jump and the instruction that implements the jmp macro.
+	(lambda line1, prev: line1.code.lower().startswith('jp ')
+		and line1.code.lower() not in {'jp hl', r'jp \#'}),
+],
 'Redundant arguments': [
 	# Bad: add a, X (or other arithmetic|logic operators)
 	# Good: add X

@@ -1,5 +1,9 @@
 These points are guidance/instructions for contributors, to follow when working in the polishedcrystal repository.
 
+Before committing assembly changes, follow the [assembly review checklist](.agents/skills/assembly-optimization/SKILL.md).
+To run Optimize on staged assembly in this clone, use `git config --local core.hooksPath .githooks`
+if you have no existing hooks. Otherwise, call `.githooks/pre-commit` from your existing pre-commit hook.
+
 * Consult https://github.com/pret/pokecrystal/wiki/Optimizing-assembly-code for optimization patterns that are applicable any code changes and apply them as necessary.
 * Run `utils/optimize.py` to find common peephole optimizations to resolve or add a `; no-optimize` comment. (This script checks for many of the patterns defined in the Optimizing-assembly-code wiki, but not all.)
 * Always use the `jmp` macro instead of `jp`, with the exception of `jp hl`. `jmp` will warn when a `jp` should become a `jr`. (Do not change `jmp` to `jr` if the jump is going from one `SECTION` to another, and the linker only placed them close together by coincidence.)

@@ -3386,7 +3386,7 @@ SpikesDamage_GotAbility:
 	farcall CheckAirborne
 	pop bc
 	pop de
-	jp nz, HandleEntryItems
+	jmp nz, HandleEntryItems
 
 	ldh a, [hBattleTurn]
 	and a

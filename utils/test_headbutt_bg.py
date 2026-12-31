@@ -129,7 +129,7 @@ class HeadbuttBGTests(unittest.TestCase):
         self.assertIn('cp BANK(TilesetNewBarkCherrygroveGFX0)', self.dispatch)
         self.assertIn('cp LOW(TilesetNewBarkCherrygroveGFX0)', self.dispatch)
         self.assertIn('cp HIGH(TilesetNewBarkCherrygroveGFX0)', self.dispatch)
-        self.assertRegex(self.dispatch, r'call IsRedPlusPlusHeadbuttTileset\s+jp z, ShakeHeadbuttTreeBG\s+jmp ShakeLegacyHeadbuttTree')
+        self.assertRegex(self.dispatch, r'call IsRedPlusPlusHeadbuttTileset\s+jmp z, ShakeHeadbuttTreeBG\s+jmp ShakeLegacyHeadbuttTree')
         self.assertNotIn('ShakeLegacyHeadbuttTree', self.animation)
         self.assertNotIn('HeadbuttTree2GFX', self.animation)
         script = (ROOT / 'engine/events/overworld.asm').read_text()

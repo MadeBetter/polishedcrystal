@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+if git diff --cached --quiet -- '*.asm'; then
+	exit 0
+fi
+
+# Check the whole staged assembly tree, including partially staged files.
+snapshot=$(mktemp -d "${TMPDIR:-/tmp}/pc-optimize.XXXXXXXX")
+trap 'rm -rf "$snapshot"' EXIT
+git ls-files -z -- '*.asm' utils/optimize.py > "$snapshot/files"
+git checkout-index --prefix="$snapshot/" --stdin -z < "$snapshot/files"
+cd "$snapshot"
+python3 utils/optimize.py --github-actions

@@ -1,3 +1,11 @@
+# Assembly optimization
+
+- For every RGBDS assembly change, read and follow
+  [.agents/skills/assembly-optimization/SKILL.md](.agents/skills/assembly-optimization/SKILL.md).
+  Review the staged code against CONTRIBUTING.md and the pret/pokecrystal wiki.
+  Before committing, run `python3 utils/optimize.py --github-actions` from the
+  repository root and require zero findings. Repeat after any assembly edits.
+
 # RedPlusPlus map ports
 
 - For every future map port or blockset change, verify boundaries between all

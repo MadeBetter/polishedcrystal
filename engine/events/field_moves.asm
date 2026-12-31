@@ -13,7 +13,7 @@ ShakeHeadbuttTree:
 ; Select by the loaded graphics family, including connected-map strips.
 ; A failed RedPlusPlus signature must never fall back to a small-tree sprite.
 	call IsRedPlusPlusHeadbuttTileset
-	jp z, ShakeHeadbuttTreeBG
+	jmp z, ShakeHeadbuttTreeBG
 	jmp ShakeLegacyHeadbuttTree
 
 IsRedPlusPlusHeadbuttTileset:
