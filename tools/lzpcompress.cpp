@@ -85,6 +85,8 @@
 #include <io.h>    // `_setmode`.
 #endif
 
+constexpr static bool print_costs = false; // To print costs at the start of each line
+
 // Not using `common.h` so this program can be easily copy-pasted into other projects;
 // pardon the boilerplate.
 
@@ -146,7 +148,7 @@ static std::vector<uint8_t> read_input(char const *path) {
 		size_t cur_size = data.size();
 		data.resize(cur_size + BUFSIZ);
 		errno = 0;
-		size_t ret = fread(data.data() + cur_size, sizeof(uint8_t), BUFSIZ, input);
+		size_t ret = fread(data.data() + cur_size, 1, BUFSIZ, input);
 		if (ret < BUFSIZ) { // This only occurs at EOF or on error.
 			if (ferror(input)) {
 				error_exit(EXIT_IO_ERR, "error reading \"%s\": %s\n", filename, strerror(errno));
@@ -212,7 +214,7 @@ static void close_output_file(FILE *file, char const *filename) {
 
 void xfwrite(uint8_t const *data, size_t size, FILE *file, char const *filename) {
 	errno = 0;
-	if (fwrite(data, sizeof(*data), size, file) != size) {
+	if (fwrite(data, 1, size, file) != size) {
 		write_error_exit(file, filename);
 	}
 }
@@ -1134,7 +1136,7 @@ static void serialize(std::forward_list<Command> const &cmds,
 		LzCmd const &inner_base = lz_cmd(cmd);
 		assert(inner_base.len >= inner_base.min_length());
 		assert(inner_base.len <= inner_base.max_length());
-		if (0) { // To print costs at the start of each line:
+		if (print_costs) {
 			fprintf(output, "/* %2zu */", inner_base.num_encoded_bytes());
 		}
 		inner_base.serialize(uncompressed.data() + byte_idx, output, textual_output, filename);
@@ -1160,7 +1162,7 @@ static void serialize(std::vector<std::pair<Command, uint8_t const *>> const &cm
 		LzCmd const &inner_base = lz_cmd(cmd);
 		assert(inner_base.len >= inner_base.min_length());
 		assert(inner_base.len <= inner_base.max_length());
-		if (0) { // To print costs at the start of each line:
+		if (print_costs) {
 			fprintf(output, "/* %2zu */", inner_base.num_encoded_bytes());
 		}
 		inner_base.serialize(uncompressed.data() + byte_idx, output, textual_output, filename);
