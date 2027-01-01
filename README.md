@@ -18,6 +18,21 @@ For v3.3.0, download `polishedcrystal-3.3.0.gbc` or `polishedcrystal-faithful-3.
 
 **Upgrading to v3.3.0?** Even [v3.2.3](https://github.com/Rangi42/polishedcrystal/releases/tag/v3.2.3) saves need to be patched. Save near the stairs on the second floor of a Pokémon Center in your old game, back up your save, and use the [Polished Crystal Save Patcher](https://fellowship-of-the-roms.github.io/polished-save-patcher/) on a copy.
 
+## MBC30 builds
+
+Standard and Faithful builds use **4 MiB of ROM** (256 banks). Use an emulator
+or flashcart with [MBC30 support](https://gbdev.io/pandocs/MBC3.html#mbc30)
+to access the upper 128 banks. Both builds keep 32 KiB of save RAM and the
+real-time clock. The legacy Virtual Console target is unverified for MBC30.
+
+The cartridge header uses type `$10` (MBC3 with timer, RAM and battery),
+ROM size `$07` and RAM size `$03`. The build pads unused space with `$ff`
+before calculating checksums and rejects ROMs larger than 4 MiB.
+
+After building, run `python3 utils/test_mbc30.py` for Standard or
+`python3 utils/test_mbc30.py polishedcrystal-faithful-3.3.0.gbc` for Faithful
+to check the header, checksums, bank limits and padding.
+
 ## What’s New in v3.3.0
 
 Here are some highlights since [v3.2.3](https://github.com/Rangi42/polishedcrystal/releases/tag/v3.2.3) (December 12, 2025).
