@@ -2350,7 +2350,7 @@ BattleCommand_checkhit:
 	ld a, BATTLE_VARS_MOVE_ACCURACY
 	call GetBattleVarAddr
 	ld a, 50
-	ld [hl], a
+	ld [hl], a ; no-optimize *hl = N (and a below needs 50 to return NZ)
 	and a ; return nz
 	ret
 
